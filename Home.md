@@ -8,4 +8,4 @@ Welcome to the YJDX wiki!
 ## find . -name "*.m" -or -name "*.h" -or -name "*.xib" -or -name "*.c" |xargs wc -l  
 可查看代码总行数
 ## static inline内联函数
-在c中用来替代表达式形式的宏定义，预处理器实现，没有参数压栈，提高了效率
+在c中用来替代表达式形式的宏定义，预编译器实现，没有参数压栈，提高了效率
