@@ -26,5 +26,7 @@ Welcome to the YJDX wiki!
 1. 以往在uiwebview中通过`[NSHTTPCookieStorage sharedHTTPCookieStorage]`处理cookie在wk中无效，wkwebview并没有用到CookieStorage对cookie进行读取;
 2. 以往的通过设置NsmutableUrlRequest的httpField设置cookie，对于wkwebview同样无效，wkwebview会忽略任何的默认网络存储器(NSURLCache, NSHTTPCookieStorage, NSCredentialStorage) 和一些标准的自定义网络请求类(NSURLProtocol等等);
 3. 之前的代码在创建wkwbview时，使它们共用一个ProccessPoll，所以它们的的cookie能够共享，但是在使用第三方支付的时候，支付成功回调，跳转支付成功页面，这时cookie消失了，新页面并不能取到之前保存的cookie；而使用本身余额支付（不用跳转第三方），第一次能取到cookie，但是刷新后cookie消失；
+
+
 总结：1.只能用在iOS11.0中出现的WKHTTPCookieStore对cookie进行管理。
      2.尝试使用jS注入的方式，在每次请求页面的时候设置cookie。
