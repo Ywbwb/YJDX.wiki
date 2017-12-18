@@ -3,7 +3,6 @@ Welcome to the YJDX wiki!
    
 #import相较于#include，避免了重复导入的问题，@import出现在iOS7后，相较于#import，#import执行的只是复制粘贴操作，把整个头文件复制粘贴到当前文件，@import优化了此点，现在的代码内的#import会被默认为@import，不需要做更改
 
-
 # 17.11.23 
 ## find . -name "*.m" -or -name "*.h" -or -name "*.xib" -or -name "*.c" |xargs wc -l  
 可查看代码总行数
@@ -34,3 +33,6 @@ Welcome to the YJDX wiki!
 # 17.12.8
 1. 代码证明使用js注入cookie的方式,第一次请求往往cookie注入会慢半拍，导致第一次请求失败，在decidePolicyForNavigationResponse中尝试读取response中的headerField的cookie，如果cookie存在则说明注入成功，不存在说明注册失败，则重新加载。（在这个方法内重新加载的好处：请求成功并且收到返回信息，决定是否跳转，这个时候一般可以认为cookie操作已经完成，界面并没有渲染出来，还是加载界面中，做刷新操作不会被用户察觉）
 2. 测试发现在这个方法内做重复刷新，也并不能保证cookie写入成功。但是每次在界面完全加载出来手动刷新，下一次加载cookie都会设置成功，猜测在decidePolicyForNavigationResponse之后系统还对cookie做了操作，所以代码改为在didFinishNavigation方法中进行刷新操作，目前为止没有发现异常，在第二次加载时候cookie都已经设置成功
+
+# 17.12.18
+![core animation](http://cc.cocimg.com/api/uploads/20160711/1468230232970410.jpg)
