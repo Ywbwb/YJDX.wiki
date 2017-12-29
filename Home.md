@@ -38,5 +38,6 @@ Welcome to the YJDX wiki!
 ![core animation](http://cc.cocimg.com/api/uploads/20160711/1468230232970410.jpg)
 
 # 17.12.19
-WKWebView在iOS11前，如果设置了它的scrollView.delegate，在dealloc方法里就要把它置位nil，不然会发生EXC_BAD_ACCESS崩溃。
+WKWebView在iOS11前，如果设置了它的scrollView.delegate，在dealloc方法里就要把它置为nil，不然会发生EXC_BAD_ACCESS崩溃。
 在iOS11中不会崩溃。[stackoverflow](https://stackoverflow.com/questions/34213352/wkwebview-scrollview-delegate)
+这是因为self已经被释放，而指向self的delegate指针没有释放，成为野指针，调用就会崩溃，在iOS11中已经修复
